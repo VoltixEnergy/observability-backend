@@ -1,5 +1,6 @@
 package br.com.voltix.observability_backend.modules.dashboard.presentation.controllers;
 
+import br.com.voltix.observability_backend.modules.dashboard.application.useCases.ConvertBucketResponseToObject;
 import br.com.voltix.observability_backend.modules.dashboard.application.useCases.GetDataUseCase;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -19,24 +20,33 @@ public class DashboardController {
   @Autowired
   private GetDataUseCase getDataUseCase;
 
+  @Autowired
+  private ConvertBucketResponseToObject convertBucketResponseToObject;
+
   @GetMapping()
   public ResponseEntity<Map<String, String>> getData () {
     try {
+      UUID companyId = UUID.fromString("f5ae3d95-02da-49f6-ba72-4a3913bb6c67");
+      String bucketResponse = this.getDataUseCase.execute(companyId);
 
-      UUID test = this.getDataUseCase.execute(UUID.randomUUID());
+      // DashboardDataDto data = convertBucketResponseToEntity.execute(bucketResponse);
 
-      Map<String, String> body = new HashMap<>(Map.of(
-          "message", "API está funcionando!",
-          "UUID", test.toString()
-      ));
+      Map<String, String> map = new HashMap<>();
+      map.put("message", "Dados coletados com sucesso.");
+      map.put("data", bucketResponse);
+
+      Map<String, String> body = new HashMap<>(map);
 
       return ResponseEntity.status(HttpStatus.OK).body(body);
 
     } catch (RuntimeException e) {
 
-      Map<String, String> body = new HashMap<>(Map.of(
-          "message", e.getMessage()
-      ));
+      e.printStackTrace();
+
+      Map<String, String> map = new HashMap<>();
+      map.put("message", "Algo deu errado. Tente novamente mais tarde.");
+
+      Map<String, String> body = new HashMap<>(map);
 
       return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(body);
     }
