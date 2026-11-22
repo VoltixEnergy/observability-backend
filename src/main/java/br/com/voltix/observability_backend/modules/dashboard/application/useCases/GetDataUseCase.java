@@ -12,7 +12,7 @@ public class GetDataUseCase {
   @Autowired
   private IDashboardRepository repository;
 
-  public UUID execute (UUID companyId) {
+  public String execute (UUID companyId) {
     return repository.getDashboardDataByCompanyId(companyId);
   }
 
