@@ -10,17 +10,24 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/dashboard")
 public class DashboardController {
 
+  @Autowired
+  private GetDataUseCase getDataUseCase;
+
   @GetMapping()
   public ResponseEntity<Map<String, String>> getData () {
     try {
 
+      UUID test = this.getDataUseCase.execute(UUID.randomUUID());
+
       Map<String, String> body = new HashMap<>(Map.of(
-          "message", "API está funcionando!"
+          "message", "API está funcionando!",
+          "UUID", test.toString()
       ));
 
       return ResponseEntity.status(HttpStatus.OK).body(body);
