@@ -2,6 +2,7 @@ package br.com.voltix.observability_backend.modules.dashboard.presentation.contr
 
 import br.com.voltix.observability_backend.modules.dashboard.application.useCases.ConvertBucketResponseToObject;
 import br.com.voltix.observability_backend.modules.dashboard.application.useCases.GetDataUseCase;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -24,9 +25,9 @@ public class DashboardController {
   private ConvertBucketResponseToObject convertBucketResponseToObject;
 
   @GetMapping()
-  public ResponseEntity<Map<String, String>> getData () {
+  public ResponseEntity<Map<String, String>> getData (HttpServletRequest request) {
     try {
-      UUID companyId = UUID.fromString("f5ae3d95-02da-49f6-ba72-4a3913bb6c67");
+      UUID companyId = UUID.fromString(request.getAttribute("company_id").toString().replaceAll("\"", ""));
       String bucketResponse = this.getDataUseCase.execute(companyId);
 
       // DashboardDataDto data = convertBucketResponseToEntity.execute(bucketResponse);
