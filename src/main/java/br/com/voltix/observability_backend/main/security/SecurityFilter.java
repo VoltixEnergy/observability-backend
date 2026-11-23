@@ -18,7 +18,7 @@ import java.util.Collections;
 @Component
 public class SecurityFilter extends OncePerRequestFilter {
 
-  private static final String COOKIE_NAME = "token";
+  private static final String COOKIE_NAME = "jwt";
 
   @Autowired
   private JwtProvider jwtProvider;
