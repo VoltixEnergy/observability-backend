@@ -1,0 +1,20 @@
+services:
+  observability-backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: observability-backend:latest
+    container_name: observability-backend
+    ports:
+      - "8081:8081"
+    env_file:
+      - .env
+    environment:
+      SERVER_PORT: 8081
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8081/actuator/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 40s
